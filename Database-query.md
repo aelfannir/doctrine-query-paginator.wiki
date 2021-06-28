@@ -52,7 +52,7 @@ The **compound filter** object contains one of the following keys:
 
 ### `operator`
 
-The condition used to combine /link `filters`, can be `"AND"` or `"OR"`
+The condition used to combine `filters`, can be `"AND"` or `"OR"`
 
 ### `filters`
 
