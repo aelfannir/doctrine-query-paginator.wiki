@@ -1,35 +1,3 @@
-```json
-{
-  "filter": {
-    "operator": "AND",
-    "filters": [
-      {
-        "property": "role",
-        "operator": "RELATION.EQ",
-        "value": 26
-      }
-    ]
-  },
-	"search": "",
-  "pagination": {
-    "page": 1,
-    "perPage": 100
-  },
-  "sorts": [
-    {
-      "property": "id",
-      "direction": "ASC"
-    }
-  ],
-  "join": [
-    {
-      "table": "role",
-			"alias": "role"
-    }
-  ]
-}
-```
-
 # Filter
 
 Filters describe conditions on table property values to include in the results from a database query.
