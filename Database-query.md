@@ -23,7 +23,8 @@
   ],
   "join": [
     {
-      "table": "role"
+      "table": "role",
+			"alias": "role"
     }
   ]
 }
@@ -45,56 +46,35 @@ Type `string`,  The name or ID of the property to filter on.
 
 ### `operator`
 
-Type `string`,  The name or ID of the property to filter on. Possible values include;
+Type `string`,  The operator ID used to generate comparision expression. Possible values include;
 
-- **Text filter condition**
-    - `STRING.EQ`
-    - `STRING.NEQ`
-    - `STRING.IS_NULL`
-    - `STRING.IS_NOT_NULL`
-    - `STRING.IN`
-    - `STRING.NOT_IN`
-    - `STRING.CONTAINS`
-    - `STRING.DOES_NOT_CONTAIN`
-    - `STRING.STARTS_WITH`
-    - `STRING.ENDS_WITH`
-    - `STRING.DOES_NOT_START_WITH`
-    - `STRING.DOES_NOT_END_WITH`
-- **Number filter condition**
-    - `NUMBER.EQ`
-    - `NUMBER.NEQ`
-    - `NUMBER.IS_NULL`
-    - `NUMBER.IS_NOT_NULL`
-    - `NUMBER.GT`
-    - `NUMBER.GTE`
-    - `NUMBER.LT`
-    - `NUMBER.LTE`
-    - `NUMBER.IN`
-    - `NUMBER.NOT_IN`
-- **Datetime filter condition**
-    - `DATETIME.EQ`
-    - `DATETIME.NEQ`
-    - `DATETIME.IS_NULL`
-    - `DATETIME.IS_NOT_NULL`
-    - `DATETIME.GT`
-    - `DATETIME.GTE`
-    - `DATETIME.LT`
-    - `DATETIME.LTE`
-    - `DATETIME.IN`
-    - `DATETIME.NOT_IN`
-- **Boolean filter condition**
-    - `BOOL.EQ`
-- **Relation filter condition**
-    - `RELATION.EQ`
-    - `RELATION.NEQ`
-    - `RELATION.IS_NULL`
-    - `RELATION.IS_NOT_NULL`
+[Operators](https://www.notion.so/d0193913ea6e43a0913815edb7d76c6f)
 
 ### `value`
 
-Can be
+Can be one of the following types `array`, `string` or `number`
 
-- `number`:
+### Examples
+
+```json
+{
+  "filter": {
+    "operator": "AND",
+    "filters": [
+      {
+        "property": "createdAt",
+        "operator": "DATETIME.GTE",
+        "value": "2021-01-01 00:00"
+      },
+			{
+        "property": "createdAt",
+        "operator": "DATETIME.LT",
+        "value": "2022-01-01 00:00"
+      }
+    ]
+  }
+}
+```
 
 ## Compound filters
 
@@ -104,11 +84,43 @@ The **compound filter** object contains one of the following keys:
 
 ### `operator`
 
-The condition used to combine `filters`, can be `"AND"` or `"OR"`
+The condition used to combine /link `filters`, can be `"AND"` or `"OR"`
 
 ### `filters`
 
 `array` of **property filters**
+
+### Examples
+
+```json
+{
+  "filter": {
+    "operator": "OR",
+    "filters": [
+      {
+        "property": "firstName",
+        "operator": "STRING.EQ",
+        "value": "Mohammed"
+      },
+			{
+		    "operator": "AND",
+		    "filters": [
+		      {
+		        "property": "createdAt",
+		        "operator": "DATETIME.GTE",
+		        "value": "2021-01-01 00:00"
+		      },
+					{
+		        "property": "createdAt",
+		        "operator": "DATETIME.LT",
+		        "value": "2022-01-01 00:00"
+		      }
+		    ]
+		  }
+    ]
+  }
+}
+```
 
 # Search
 
@@ -118,6 +130,7 @@ Type `string`, search in the target table root's properties
 
 ```json
 {
+	//...
 	"search": "foo"
 }
 ```
@@ -172,27 +185,27 @@ Type `number`, Total all records number available in the server
 
 Sort objects describe the order of database query results. The Query a database endpoint accepts an `array` of sort objects in the sorts body parameter. In the array, the lower index object takes precedence. Each sort object contains the following keys
 
-### `sorts.*.property`
+### `property`
 
 Type `string`, The name of the property to sort against.
 
-### `sorts.*.direction`
+### `direction`
 
 The direction to sort. Possible values include `"ASC"` and `"DESC"`.
 
 ### Example
 
 ```json
- "sorts": [
-    {
-      "property": "firstName",
-      "direction": "ASC"
-    },
-		{
-      "property": "lastName",
-      "direction": "DESC"
-    }
-  ]
+"sorts": [
+	{
+		"property": "firstName",
+		"direction": "ASC"
+	},
+	{
+		"property": "lastName",
+		"direction": "DESC"
+	}
+]
 ```
 
 # Join
@@ -203,21 +216,25 @@ Type `string`, join table name.
 
 ### `alias`
 
-Type `string`, note that when alias is undifined table's value is used as ajoin table's alias
+optional, type `string`, note that when alias is undifined table's value is used as ajoin table's alias
 
 ### `join`
 
-`array` of **join** conditions, 
+optional, `array` of **join** conditions, 
 
 ### Example
 
 ```json
 "join": [
 	{
-		"table": "role"
+		"table": "category"
 		"join": [
-			"table": "routes",
-			"alias": "route"
+			"table": "parent",
+			"alias": "subCategory",
+			"join": [
+				"table": "parent",
+				"alias": "subCategory2"
+			]
 		]
 	}
 ]
