@@ -1,0 +1,1 @@
+[Property filters](https://github.com/aelfannir/doctrine-query-paginator/wiki/Database-query#filter)
